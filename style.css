@@ -1,0 +1,930 @@
+
+/* =====================================
+   LITTLE STARS - MAIN DESIGN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #8066c9;
+    --primary-dark: #6249a8;
+    --text: #352c4d;
+    --muted: #777087;
+    --white: #ffffff;
+    --shadow: 0 8px 25px rgba(71, 53, 115, 0.10);
+    --radius: 24px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: #f1ecff;
+    min-height: 100vh;
+    transition: background 0.3s ease;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #8066c9;
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   LOADING SCREEN
+===================================== */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(135deg, #8c73d5, #c2a9f1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Keep visible until JavaScript explicitly hides the loader. */
+}
+
+.loading-content {
+    color: white;
+    animation: float 2s infinite ease-in-out;
+}
+
+.loading-star {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.loading-content h1 {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.loading-content p {
+    font-size: 16px;
+}
+
+
+/* =====================================
+   MAIN APPLICATION
+===================================== */
+
+.app-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 24px;
+    animation: appear 0.5s ease;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 38px;
+}
+
+.brand h1 {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: var(--shadow);
+    font-size: 22px;
+    transition: transform 0.2s;
+}
+
+.icon-button:hover {
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   SCREEN LAYOUT
+===================================== */
+
+.screen {
+    width: 100%;
+    animation: appear 0.35s ease;
+}
+
+.welcome-card {
+    max-width: 580px;
+    margin: 25px auto 45px;
+    padding: 35px;
+    border-radius: 30px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.welcome-illustration {
+    text-align: center;
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.welcome-card h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome-card > p {
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+
+/* =====================================
+   FORMS
+===================================== */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 750;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 51px;
+    padding: 13px 15px;
+    border: 2px solid #e9e3f5;
+    border-radius: 13px;
+    background: #fcfbff;
+    color: var(--text);
+    transition: border 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.recommendation {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #f1ecff;
+    border-radius: 14px;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.primary-button {
+    min-height: 54px;
+    padding: 14px 23px;
+    border-radius: 15px;
+    background: var(--primary);
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    transition: all 0.2s ease;
+}
+
+.primary-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.welcome-card .primary-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.secondary-button {
+    min-height: 45px;
+    padding: 10px 17px;
+    border-radius: 13px;
+    background: white;
+    color: var(--primary-dark);
+    font-weight: 750;
+    box-shadow: var(--shadow);
+}
+
+
+/* =====================================
+   HOME HERO
+===================================== */
+
+.hero-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 34px;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #8066c9, #b59be8);
+    color: white;
+    box-shadow: 0 12px 30px rgba(101, 77, 165, 0.2);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;
+}
+
+.small-heading {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    opacity: 0.85;
+    margin-bottom: 10px;
+}
+
+.hero-card h2 {
+    font-size: 30px;
+    margin-bottom: 9px;
+}
+
+.hero-card p {
+    line-height: 1.5;
+}
+
+.hero-decoration {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.child-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.child-info span {
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* =====================================
+   BIRTHDAY BANNER
+===================================== */
+
+.birthday-banner {
+    margin-top: 20px;
+    padding: 24px;
+    border-radius: 23px;
+    text-align: center;
+    background: linear-gradient(120deg, #ffe6a6, #ffd1e7);
+    box-shadow: var(--shadow);
+}
+
+.birthday-decoration {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.birthday-banner h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+
+/* =====================================
+   ACTIVITY SECTION
+===================================== */
+
+.activities-section {
+    padding: 35px 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.section-heading p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.heading-decoration {
+    font-size: 30px;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.activity-card {
+    min-height: 175px;
+    padding: 20px;
+    border-radius: 23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    color: var(--text);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 5px 15px rgba(50, 40, 75, 0.05);
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.activity-card:active {
+    transform: scale(0.97);
+}
+
+.activity-icon {
+    font-size: 37px;
+    margin-bottom: 11px;
+}
+
+.activity-title {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.activity-description {
+    font-size: 12px;
+    margin-top: 5px;
+    opacity: 0.75;
+}
+
+.alphabet-card {
+    background: #ffe9b7;
+}
+
+.number-card {
+    background: #dceeff;
+}
+
+.rhyme-card {
+    background: #ffdef0;
+}
+
+.maths-card {
+    background: #ddf3df;
+}
+
+.games-card {
+    background: #eae1ff;
+}
+
+.story-card {
+    background: #ffe2d5;
+}
+
+.art-card {
+    background: #ffebcb;
+}
+
+.animal-card {
+    background: #ddf2ee;
+}
+
+
+/* =====================================
+   LEARNING ACTIVITY
+===================================== */
+
+.activity-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.activity-topbar h2 {
+    font-size: 23px;
+}
+
+#starCounter {
+    font-weight: 800;
+}
+
+.learning-card {
+    min-height: 390px;
+    padding: 35px 20px;
+    border-radius: 30px;
+    background: white;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.learning-emoji {
+    font-size: 80px;
+    margin-bottom: 15px;
+    animation: float 2.5s infinite ease-in-out;
+}
+
+.learning-card h2 {
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.learning-card p {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.listen-button {
+    min-height: 53px;
+    padding: 13px 27px;
+    background: #eae1ff;
+    color: var(--primary-dark);
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.listen-button:hover {
+    background: #d9ccfa;
+}
+
+.learning-controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.learning-controls button {
+    flex: 1;
+}
+
+
+/* =====================================
+   PARENT DASHBOARD
+===================================== */
+
+.parent-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.parent-heading h2 {
+    font-size: 24px;
+}
+
+.parent-card {
+    background: white;
+    padding: 25px;
+    border-radius: 23px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.parent-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.parent-card > p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.parent-card > .primary-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-item {
+    padding: 17px;
+    border: 2px solid #eee8f8;
+    border-radius: 16px;
+    background: #fcfbff;
+}
+
+.profile-item h4 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.profile-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.profile-actions button {
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: #eee8ff;
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-actions .delete-button {
+    background: #ffe8e8;
+    color: #b33b3b;
+}
+
+.parent-note {
+    padding: 22px;
+    border-radius: 20px;
+    background: #fff4d9;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.parent-note h3 {
+    margin-bottom: 8px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.app-footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   MESSAGE BOX
+===================================== */
+
+.message-box {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+    max-width: 400px;
+    padding: 15px;
+    border-radius: 15px;
+    background: #352c4d;
+    color: white;
+    text-align: center;
+    box-shadow: var(--shadow);
+    z-index: 10000;
+}
+
+
+/* =====================================
+   THEMES
+===================================== */
+
+body.theme-lavender {
+    background: #f1ecff;
+}
+
+body.theme-blue {
+    background: #e8f4ff;
+}
+
+body.theme-pink {
+    background: #ffecf4;
+}
+
+body.theme-yellow {
+    background: #fff5d9;
+}
+
+body.theme-green {
+    background: #eaf6e9;
+}
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+
+/* =====================================
+   TABLET AND SMALL LAPTOPS
+===================================== */
+
+@media (max-width: 900px) {
+
+    .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activity-card {
+        min-height: 160px;
+    }
+
+    .app-container {
+        padding: 0 18px;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE PHONES
+===================================== */
+
+@media (max-width: 520px) {
+
+    .app-container {
+        padding: 0 13px;
+    }
+
+    .app-header {
+        padding: 16px 0;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .brand-icon {
+        font-size: 31px;
+    }
+
+    .icon-button {
+        width: 43px;
+        height: 43px;
+    }
+
+    .hero-card {
+        padding: 23px;
+        border-radius: 24px;
+    }
+
+    .hero-card h2 {
+        font-size: 24px;
+    }
+
+    .hero-decoration {
+        font-size: 38px;
+    }
+
+    .activity-grid {
+        gap: 11px;
+    }
+
+    .activity-card {
+        min-height: 145px;
+        padding: 15px;
+        border-radius: 19px;
+    }
+
+    .activity-title {
+        font-size: 17px;
+    }
+
+    .activity-description {
+        font-size: 11px;
+    }
+
+    .welcome-card {
+        padding: 23px 18px;
+        margin-top: 15px;
+    }
+
+    .welcome-card h2 {
+        font-size: 25px;
+    }
+
+    .learning-card {
+        min-height: 330px;
+        padding: 25px 14px;
+    }
+
+    .learning-emoji {
+        font-size: 65px;
+    }
+
+    .parent-heading h2 {
+        font-size: 19px;
+    }
+
+    .activity-topbar h2 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* Interactive Little Stars upgrade */
+.feature-panel{margin-top:12px;padding:15px 18px;border:2px solid #e5dcf5;border-radius:16px;background:#fbf9ff;line-height:1.5}.feature-panel strong{display:block;font-size:17px;margin-bottom:7px}.feature-panel ul{margin:5px 0 0;padding-left:22px}.feature-panel li{margin:4px 0;font-size:14px}.theme-preview{display:flex;align-items:center;gap:11px;margin-top:11px;padding:12px 15px;border:2px solid;border-radius:15px;font-weight:800}.theme-preview-dot{width:23px;height:23px;border-radius:50%;display:inline-block;border:3px solid white;box-shadow:0 1px 5px #0002}.activity-card{min-height:190px;padding:24px;cursor:pointer}.activity-card .activity-title{font-size:22px}.activity-card .activity-description{font-size:14px}.activity-card.locked-activity{opacity:.58;filter:saturate(.65)}.learning-card{min-height:420px;padding:40px 25px}.learning-emoji{font-size:clamp(90px,15vw,140px)}.learning-card p{font-size:clamp(18px,2.5vw,23px)}.listen-button{min-width:220px;min-height:68px;font-size:21px}.learning-controls{gap:18px}.learning-controls button,.activity-topbar .secondary-button{min-height:68px;padding:16px 28px;border-radius:20px;font-size:20px;font-weight:900}.completion-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(35,25,55,.9);backdrop-filter:blur(7px)}.completion-overlay[hidden]{display:none!important}.completion-card{width:min(620px,100%);padding:35px 25px;border-radius:28px;background:#fff;text-align:center;color:#382d50;box-shadow:0 25px 80px #0005}.completion-stars{font-size:40px}.completion-eyebrow{letter-spacing:3px;color:#8066c9;font-weight:900;font-size:12px}.completion-card h2{font-size:clamp(30px,6vw,44px);margin:12px 0}.completion-card>p:not(.completion-eyebrow){font-size:18px;color:#6d6678;line-height:1.5}.countdown-number{font-size:76px;font-weight:1000;color:#8066c9;line-height:1.2}.countdown-caption{font-size:14px!important}.countdown-track{height:12px;background:#eee9f8;border-radius:20px;overflow:hidden;margin-top:16px}.countdown-track span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#8d75d5,#d5a8f2);transition:width .9s linear}#app[inert]{pointer-events:none;user-select:none}body.completion-active{overflow:hidden}button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:650px){.activity-card{min-height:155px;padding:16px}.activity-card .activity-title{font-size:19px}.learning-controls{flex-direction:column}.learning-controls button{width:100%}}
+
+
+/* =====================================
+   GLOBAL THEME COLOURS
+   Every screen and learning module follows the selected theme.
+===================================== */
+body.theme-lavender { --app-bg:#f1ecff; --surface:#ffffff; --surface-soft:#fbf9ff; --surface-border:#e5dcf5; --hero-start:#8066c9; --hero-end:#b59be8; --accent-soft:#eae1ff; --primary-dark:#6249a8; }
+body.theme-blue     { --app-bg:#e8f4ff; --surface:#ffffff; --surface-soft:#f5faff; --surface-border:#d2e8fa; --hero-start:#438fce; --hero-end:#8bc8f2; --accent-soft:#dceeff; --primary-dark:#286da8; }
+body.theme-pink     { --app-bg:#ffecf4; --surface:#ffffff; --surface-soft:#fff7fa; --surface-border:#f6d6e5; --hero-start:#d66f9f; --hero-end:#f2a9c9; --accent-soft:#ffdef0; --primary-dark:#ad4f7d; }
+body.theme-yellow   { --app-bg:#fff5d9; --surface:#ffffff; --surface-soft:#fffbef; --surface-border:#f0e1b5; --hero-start:#c69b27; --hero-end:#efd477; --accent-soft:#fff0bd; --primary-dark:#947016; }
+body.theme-green    { --app-bg:#eaf6e9; --surface:#ffffff; --surface-soft:#f5fbf3; --surface-border:#d5e9d1; --hero-start:#559c62; --hero-end:#9bcf91; --accent-soft:#ddf2dc; --primary-dark:#397447; }
+
+body[class*="theme-"] { background:var(--app-bg); }
+body[class*="theme-"] .welcome-card,
+body[class*="theme-"] .parent-card,
+body[class*="theme-"] .learning-card,
+body[class*="theme-"] .completion-card { background:var(--surface); }
+body[class*="theme-"] .hero-card { background:linear-gradient(120deg,var(--hero-start),var(--hero-end)); }
+body[class*="theme-"] .loading-screen { background:linear-gradient(135deg,var(--hero-start),var(--hero-end)); }
+body[class*="theme-"] .form-group input,
+body[class*="theme-"] .form-group select,
+body[class*="theme-"] .parent-card input,
+body[class*="theme-"] .parent-card select { background:var(--surface-soft); border-color:var(--surface-border); color:var(--text); }
+body[class*="theme-"] .icon-button,
+body[class*="theme-"] .secondary-button { background:var(--surface); color:var(--primary-dark); }
+body[class*="theme-"] .feature-panel { background:var(--surface-soft); border-color:var(--surface-border); }
+body[class*="theme-"] .activity-card { background:var(--accent-soft); color:var(--text); }
+body[class*="theme-"] .listen-button { background:var(--accent-soft); color:var(--primary-dark); }
+body[class*="theme-"] .listen-button:hover { filter:brightness(.96); }
+body[class*="theme-"] .recommendation { background:var(--accent-soft); color:var(--primary-dark); }
+body[class*="theme-"] .birthday-banner { background:linear-gradient(120deg,var(--accent-soft),var(--surface)); }
+body[class*="theme-"] .completion-eyebrow,
+body[class*="theme-"] .countdown-number { color:var(--primary-dark); }
+body[class*="theme-"] .countdown-track span { background:linear-gradient(90deg,var(--hero-start),var(--hero-end)); }
+body[class*="theme-"] button:focus-visible,
+body[class*="theme-"] input:focus-visible,
+body[class*="theme-"] select:focus-visible { outline-color:var(--primary); }
+
+/* Story and rhyme reading layout */
+#learningDescription{white-space:pre-line;max-width:850px;margin:18px auto 24px;line-height:1.8;text-align:center;}
+.activity-progress{display:inline-block;margin:8px auto 2px;padding:8px 16px;border-radius:999px;background:var(--accent-soft);color:var(--primary-dark);font-size:14px;font-weight:900;letter-spacing:.3px;}
+#activityScreen:has(#learningDescription){padding-bottom:30px;}
+#activityScreen .learning-card{max-width:980px;margin:24px auto;}
+#activityScreen #learningTitle{max-width:850px;margin:14px auto;}
+#activityScreen #learningDescription{font-size:clamp(18px,2.1vw,22px);}
+
+/* Friendly, touch-sized activity challenges for every learning module */
+.challenge-panel{width:min(850px,100%);margin:22px auto 0;padding:22px;border-radius:22px;background:var(--surface-soft);border:2px solid var(--surface-border);text-align:center}
+.challenge-panel h3{font-size:clamp(20px,3vw,26px);margin:0 0 16px;color:var(--primary-dark)}
+.challenge-options{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.challenge-option{min-width:min(190px,100%);min-height:62px;padding:14px 20px;border-radius:17px;background:var(--accent-soft);border:2px solid var(--surface-border);color:var(--text);font-size:18px;font-weight:850;box-shadow:0 4px 12px #0000000a;transition:transform .15s,filter .15s}
+.challenge-option:hover:not(:disabled){transform:translateY(-2px);filter:brightness(.97)}
+.challenge-option:disabled{opacity:.65;cursor:default}
+.challenge-feedback{min-height:28px;margin:16px 0 0;font-size:16px;font-weight:800;color:var(--muted)}
+.challenge-feedback.correct{color:var(--primary-dark)}
+@media(max-width:600px){.challenge-panel{padding:16px}.challenge-options{display:grid;grid-template-columns:1fr}.challenge-option{width:100%;min-height:58px}}
+
+
+/* Parent pattern lock and navigation improvements */
+.pattern-lock-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(25,20,40,.82);backdrop-filter:blur(8px)}
+.pattern-lock-overlay[hidden]{display:none!important}
+.pattern-lock-card{width:min(440px,100%);padding:28px 22px;border-radius:28px;background:var(--surface,#fff);color:var(--text,#332b45);text-align:center;box-shadow:0 24px 80px #0005}
+.pattern-lock-card h2{margin:8px 0;font-size:clamp(25px,5vw,32px)}
+.pattern-lock-card p{line-height:1.5;color:var(--muted,#6b6476)}
+.pattern-lock-grid{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:22px auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:12px;touch-action:none;user-select:none}
+.pattern-lock-grid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pattern-lock-dot{position:relative;z-index:1;justify-self:center;align-self:center;width:54px;height:54px;border-radius:50%;border:4px solid var(--primary,#9a82df);background:var(--surface-soft,#f5f0ff);color:var(--primary-dark,#6249a8);font-size:15px;font-weight:900;display:grid;place-items:center;touch-action:none}
+.pattern-lock-dot.selected{background:var(--primary,#9a82df);color:white;transform:scale(1.08)}
+.pattern-lock-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pattern-lock-actions button{min-height:48px;padding:11px 18px;border-radius:14px;font-weight:850}
+.pattern-lock-status{min-height:28px;font-weight:800;color:var(--primary-dark,#6249a8)!important}
+.pattern-change-button{width:100%;margin:10px 0}
+@media(max-width:480px){.pattern-lock-card{padding:22px 14px}.pattern-lock-dot{width:46px;height:46px}}

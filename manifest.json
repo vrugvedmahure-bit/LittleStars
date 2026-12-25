@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Little Stars - Learn, Play & Grow",
+  "short_name": "Little Stars",
+  "description": "A colourful and playful early learning app for little learners.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8b70d6",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
