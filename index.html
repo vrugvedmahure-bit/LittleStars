@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#7565e8">
+<link rel="apple-touch-icon" href="./icon.png">    
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8b70d6">
+
+    <title>Little Stars - Learn, Play & Grow</title>
+
+    <meta name="description"
+          content="A colourful and playful early learning app for little learners.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- APP LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-star">🌟</div>
+            <h1>Little Stars</h1>
+            <p>Big adventures for little learners!</p>
+        </div>
+    </div>
+
+
+    <!-- MAIN APPLICATION -->
+    <div id="app" class="app-container" hidden>
+
+        <!-- HEADER -->
+        <header class="app-header">
+
+            <div class="brand">
+                <span class="brand-icon">🌟</span>
+                <div>
+                    <h1>Little Stars</h1>
+                    <p>Learn • Play • Grow</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+
+                <button id="switchChildBtn"
+                        class="icon-button"
+                        aria-label="Switch child profile"
+                        title="Switch child">
+                    👨‍👩‍👧
+                </button>
+
+                <button id="parentBtn"
+                        class="icon-button"
+                        aria-label="Parent dashboard"
+                        title="Parent dashboard">
+                    ⚙️
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME / PROFILE SETUP -->
+        <main>
+
+            <section id="profileScreen" class="screen">
+
+                <div class="welcome-card">
+
+                    <div class="welcome-illustration">
+                        🌈 ⭐ 🧸
+                    </div>
+
+                    <h2>Welcome to Little Stars!</h2>
+
+                    <p>
+                        Let's create a magical learning journey
+                        for your little one.
+                    </p>
+
+                    <form id="profileForm">
+
+                        <div class="form-group">
+                            <label for="childName">Child's name</label>
+                            <input
+                                type="text"
+                                id="childName"
+                                placeholder="Enter child's name"
+                                maxlength="30"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="childGender">Gender</label>
+                            <select id="childGender" required>
+                                <option value="">Choose gender</option>
+                                <option value="girl">Girl</option>
+                                <option value="boy">Boy</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="childBirthday">Date of birth</label>
+                            <input
+                                type="date"
+                                id="childBirthday"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="childAge">Age</label>
+                            <input
+                                type="number"
+                                id="childAge"
+                                min="1"
+                                max="5"
+                                placeholder="Age 1–5"
+                                required>
+                        </div>
+
+                        <div id="planRecommendation"
+                             class="recommendation"
+                             aria-live="polite">
+                            Choose an age to see a recommended learning plan.
+                        </div>
+
+                        <div class="form-group">
+                            <label for="learningPlan">Learning plan</label>
+
+                            <select id="learningPlan" required>
+                                <option value="">Choose a plan</option>
+                                <option value="1">Tiny Explorer — Starter</option>
+                                <option value="2">Little Learner — Discover</option>
+                                <option value="3">Smart Explorer — Grow</option>
+                                <option value="4">Super Learner — Create</option>
+                                <option value="5">Complete Learning — All access</option>
+                            </select>
+                            <div id="planFeatures" class="feature-panel" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="childTheme">Choose a theme</label>
+
+                            <select id="childTheme">
+                                <option value="lavender">Lavender Dream</option>
+                                <option value="blue">Sky Blue</option>
+                                <option value="pink">Pink Dream</option>
+                                <option value="yellow">Sunny Yellow</option>
+                                <option value="green">Nature Green</option>
+                            </select>
+                            <div id="themePreview" class="theme-preview"><span class="theme-preview-dot"></span><span>Theme preview</span></div>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            🌟 Start Learning
+                        </button>
+                        <button type="button" id="profileBackBtn" class="secondary-button" hidden>
+                            ← Back to Parent Dashboard
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- HOME DASHBOARD -->
+            <section id="homeScreen" class="screen" hidden>
+
+                <!-- CHILD WELCOME -->
+                <section class="hero-card">
+
+                    <div class="hero-text">
+                        <p class="small-heading">YOUR LITTLE ADVENTURE</p>
+
+                        <h2 id="welcomeMessage">
+                            Hello, Little Star! 👋
+                        </h2>
+
+                        <p id="welcomeSubtitle">
+                            Ready for a fun learning adventure?
+                        </p>
+
+                        <div class="child-info">
+                            <span id="childAgeBadge">Age 1</span>
+                            <span id="childPlanBadge">Tiny Explorer</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-decoration">
+                        ☀️ 🌈
+                    </div>
+
+                </section>
+
+
+                <!-- BIRTHDAY GREETING -->
+                <section id="birthdayBanner"
+                         class="birthday-banner"
+                         hidden>
+
+                    <div class="birthday-decoration">🎂🎈🎉</div>
+
+                    <h2>Happy Birthday!</h2>
+
+                    <p>
+                        You are our shining little star!
+                    </p>
+
+                </section>
+
+
+                <!-- LEARNING ACTIVITIES -->
+                <section class="activities-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Let's Explore!</h2>
+                            <p>Choose your favourite adventure.</p>
+                        </div>
+
+                        <span class="heading-decoration">✨</span>
+                    </div>
+
+
+                    <div class="activity-grid">
+
+                        <button class="activity-card alphabet-card"
+                                data-activity="alphabet">
+                            <span class="activity-icon">🔤</span>
+                            <span class="activity-title">ABC</span>
+                            <span class="activity-description">
+                                Letters and sounds
+                            </span>
+                        </button>
+
+
+                        <button class="activity-card number-card"
+                                data-activity="numbers">
+                            <span class="activity-icon">🔢</span>
+                            <span class="activity-title">Numbers</span>
+                            <span class="activity-description">
+                                Count and discover
+                            </span>
+                        </button>
+
+
+                        <button class="activity-card rhyme-card"
+                                data-activity="rhymes">
+                            <span class="activity-icon">🎵</span>
+                            <span class="activity-title">Rhymes</span>
+                            <span class="activity-description">
+                                Original sing-along rhymes · 8 poems
+                            </span>
+                        </button>
+
+
+                        <button class="activity-card maths-card"
+                                data-activity="maths">
+                            <span class="activity-icon">➕</span>
+                            <span class="activity-title">Maths</span>
+                            <span class="activity-description">
+                                Little calculations
+                            </span>
+                        </button>
+
+
+                        <button class="activity-card games-card"
+                                data-activity="games">
+                            <span class="activity-icon">🧩</span>
+                            <span class="activity-title">Games</span>
+                            <span class="activity-description">
+                                Play and learn
+                            </span>
+                        </button>
+
+
+                        <button class="activity-card story-card"
+                                data-activity="stories">
+                            <span class="activity-icon">📖</span>
+                            <span class="activity-title">Stories</span>
+                            <span class="activity-description">
+                                Magical adventures
+                            </span>
+                        </button>
+
+
+                        <button class="activity-card art-card"
+                                data-activity="art">
+                            <span class="activity-icon">🎨</span>
+                            <span class="activity-title">Art & Colours</span>
+                            <span class="activity-description">
+                                Colours and shapes
+                            </span>
+                        </button>
+
+
+                        <button class="activity-card animal-card"
+                                data-activity="animals">
+                            <span class="activity-icon">🐘</span>
+                            <span class="activity-title">Animals</span>
+                            <span class="activity-description">
+                                Discover nature
+                            </span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- LEARNING ACTIVITY SCREEN -->
+            <section id="activityScreen" class="screen" hidden>
+
+                <div class="activity-topbar">
+
+                    <button id="backToHomeBtn"
+                            class="secondary-button">
+                        ← Home
+                    </button>
+
+                    <h2 id="activityHeading">Let's Learn!</h2>
+
+                    <span id="starCounter">⭐ 0</span>
+
+                </div>
+
+
+                <div class="learning-card">
+
+                    <div id="learningEmoji"
+                         class="learning-emoji">
+                        🌟
+                    </div>
+
+                    <h2 id="learningTitle">
+                        Welcome, Little Star!
+                    </h2>
+
+                    <p id="learningDescription">
+                        Let's discover something new.
+                    </p>
+
+                    <button id="listenBtn"
+                            class="listen-button">
+                        🔊 Listen
+                    </button>
+
+                </div>
+
+
+                <div class="learning-controls">
+
+                    <button id="previousBtn"
+                            class="secondary-button">
+                        ← Previous
+                    </button>
+
+                    <button id="nextBtn"
+                            class="primary-button">
+                        Next →
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PARENT DASHBOARD -->
+            <section id="parentScreen" class="screen" hidden>
+
+                <div class="parent-heading">
+
+                    <button id="parentBackBtn"
+                            class="secondary-button">
+                        ← Back
+                    </button>
+
+                    <h2>Parent Dashboard 🔒</h2>
+
+                </div>
+
+
+                <div class="parent-card">
+
+                    <h3>Child Profiles</h3>
+
+                    <p>
+                        Manage your children's learning journeys.
+                    </p>
+
+                    <div id="profileList" class="profile-list">
+                        <!-- Child profiles are added using JavaScript -->
+                    </div>
+
+                    <button id="addChildBtn"
+                            class="primary-button">
+                        ➕ Add Another Child
+                    </button>
+
+                </div>
+
+
+                <div class="parent-card">
+
+                    <h3>Learning Settings</h3>
+
+                    <p>
+                        Change the selected child's learning plan
+                        and appearance.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="parentPlan">Learning plan</label>
+
+                        <select id="parentPlan">
+                            <option value="1">Tiny Explorer — Starter</option>
+                            <option value="2">Little Learner — Discover</option>
+                            <option value="3">Smart Explorer — Grow</option>
+                            <option value="4">Super Learner — Create</option>
+                            <option value="5">Complete Learning — All access</option>
+                        </select>
+                        <div id="parentPlanFeatures" class="feature-panel"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentTheme">Background theme</label>
+
+                        <select id="parentTheme">
+                            <option value="lavender">Lavender Dream</option>
+                            <option value="blue">Sky Blue</option>
+                            <option value="pink">Pink Dream</option>
+                            <option value="yellow">Sunny Yellow</option>
+                            <option value="green">Nature Green</option>
+                        </select>
+                        <div id="parentThemePreview" class="theme-preview"><span class="theme-preview-dot"></span><span>Theme preview</span></div>
+                    </div>
+
+                    <button id="changePatternBtn" type="button" class="secondary-button pattern-change-button">
+                        🔐 Change Parent Pattern
+                    </button>
+
+                    <button id="saveSettingsBtn"
+                            class="primary-button">
+                        💾 Save Settings
+                    </button>
+
+                </div>
+
+
+                <div class="parent-note">
+                    <h3>💡 A little reminder</h3>
+
+                    <p>
+                        Keep learning playful, short and enjoyable.
+                        Young children should use the app with
+                        adult supervision.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+
+            <p>
+                Made with ❤️ for little learners
+            </p>
+
+            <p>
+                Little Stars © <span id="currentYear"></span>
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- GENERAL MESSAGE AREA -->
+    <div id="completionOverlay" class="completion-overlay" hidden role="dialog" aria-modal="true" aria-live="assertive">
+      <div class="completion-card">
+        <div class="completion-stars">🌟 🎉 🌟</div>
+        <p class="completion-eyebrow">PARENT DISPLAY</p>
+        <h2>Module completed!</h2>
+        <p id="completionMessage">This learning module has ended.</p>
+        <div id="completionCountdown" class="countdown-number">5</div>
+        <p class="countdown-caption">Returning to home in</p>
+        <div class="countdown-track"><span id="countdownBar"></span></div>
+      </div>
+    </div>
+    <div id="messageBox"
+         class="message-box"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
+
+
+</body>
+</html>
